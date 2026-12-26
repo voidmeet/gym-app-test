@@ -12,23 +12,30 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
-<link rel="stylesheet" href="art.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="art.css?v=2">
+<link rel="stylesheet" href="app.css?v=2">
 </head><body>
 <main id="app"></main>
 <div id="bar"></div>
 <section id="live" hidden aria-label="Live set">
   <video id="v" playsinline muted></video><canvas id="c"></canvas><div class="shade"></div>
-  <div class="top"><div><button id="name" disabled>Looking for you</button><div class="big" id="n" hidden>0</div><span id="nl" hidden>reps</span></div><div class="r"><span class="pill" id="st">Starting</span><div class="big" id="sc" hidden></div><span id="scl" hidden></span></div></div>
+  <div class="top"><div class="who"><button id="name" disabled>Show me a rep</button><span id="mus"></span><span class="pill" id="st">Starting</span></div>
+    <div class="ring" id="ring" hidden><canvas id="rg"></canvas><div><b class="big" id="n">0</b><span id="nl">reps</span></div></div></div>
+  <div id="phase" hidden><b id="ph"></b><span id="pt"></span></div><div id="pop" aria-hidden="true"></div>
   <div class="low"><div id="ask" hidden><span>Which one is this?</span><div></div></div><div id="cue" role="status" hidden><b></b><span></span></div>
-    <div class="graphs"><div><div class="row"><span id="l1">Elbow</span><b id="m1"></b></div><canvas id="g1"></canvas></div><div><div class="row"><span id="l2">Knee</span><b id="m2"></b></div><canvas id="g2"></canvas></div></div>
-    <div class="chips" id="chips" aria-hidden="true"></div>
+    <div id="panel" hidden>
+      <div class="tiles"><div class="tile form"><canvas id="dg"></canvas><div><b class="big" id="sc" hidden></b><span id="scl">form</span></div></div>
+        <div class="tile"><span id="l1">Elbow</span><b><i id="m1">0</i><small>°</small></b><div class="track"><i id="t1"></i></div></div>
+        <div class="tile"><span>Lift, lower</span><b><i id="m2">0.0</i><small>s</small></b><div class="split"><i id="t2"></i><i id="t3"></i></div></div>
+        <div class="tile"><span id="l3">Left = right</span><b><i id="m3">0</i><small id="u3">%</small></b><div class="track amb"><i id="t4"></i></div></div></div>
+      <div class="wave"><canvas id="g1"></canvas><span id="wl"></span></div>
+      <div class="chips" id="chips" aria-hidden="true"></div></div>
     <div class="ctl"><button class="quiet" id="voice" aria-pressed="true">Voice on</button><button class="quiet" id="turn">Flip</button><button id="end">End set</button></div></div>
 </section>
 <section id="picker" hidden aria-label="Choose the exercise"><div><h2>Which exercise is it?</h2></div><div id="opts"></div></section>
-<script src="engine.js"></script>
-<script src="grade.js"></script>
-<script src="data.js"></script>
-<script src="screens.js"></script>
-<script type="module" src="live.js"></script>
+<script src="engine.js?v=2"></script>
+<script src="grade.js?v=2"></script>
+<script src="data.js?v=2"></script>
+<script src="screens.js?v=2"></script>
+<script type="module" src="live.js?v=2"></script>
 </body></html>

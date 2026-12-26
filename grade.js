@@ -1,17 +1,30 @@
-// The form score of one rep, 0 to 100. First version, by rules: full range, steady pace, still body.
+// The form score of one rep, 0 to 100, and what it is made of. By rules: full range, steady pace, still body, depth.
 // Not yet checked against a coach's marks.
 (function (root) {
 const LOWER_FIRST = ['squat', 'push-up', 'bench press', 'romanian deadlift', 'tricep dips'], FREE = ['sit-up', 'jumping jack', 'russian twist', 'leg raises'], STEADY = ['bicep curl', 'lateral raise', 'front raise', 'tricep pushdown', 'lat pulldown', 'shoulder press'];
+// the usual size of a full rep in real sets, in the engine's own units: half a rep is not a good rep even if every rep is the same
+const FULL = { 'bicep curl': .77, 'bench press': .75, 'front raise': .9, 'hip thrust': .85, 'jumping jack': .95, 'lat pulldown': .95, 'lateral raise': .92, 'leg extension': .7, 'leg raises': 1.1, 'pull up': .95, 'push-up': 1.1, 'romanian deadlift': 1.1, deadlift: 1.2, 'russian twist': .42, 'shoulder press': .78, 'sit-up': .8, squat: 1.15, 't bar row': .5, 'tricep pushdown': .78, 'tricep dips': 1.1, 'chest fly machine': 1.1 };
 const mid = (a, q) => a[Math.min(a.length - 1, Math.floor(a.length * q))];
-root.Grade = function (s, r, all, name) {
-  let v = 100; const cut = (x, most) => { v -= Math.max(0, Math.min(most, x)); }, amps = all.map((q) => q.amp).sort((a, b) => a - b), full = mid(amps, .7) || r.amp;
-  if (all.length > 2) cut((.95 - r.amp / full) * 110, 40); // shorter than your own usual rep
+const parts = (s, r, all, name) => {
+  const lost = { range: 0, tempo: 0, steady: 0 }, cut = (k, x, most) => { lost[k] += Math.max(0, Math.min(most, x)); }, amps = all.map((q) => q.amp).sort((a, b) => a - b), full = mid(amps, .7) || r.amp;
+  if (all.length > 2) cut('range', (.95 - r.amp / full) * 110, 40); // shorter than your own usual rep
+  if (FULL[name]) cut('range', (.85 - r.amp / FULL[name]) * 80, 30);
   const up = r.up, back = r.t1 - r.tTop, slow = LOWER_FIRST.includes(name) ? up : back, quick = slow === back ? up : back;
-  if (!FREE.includes(name)) { cut((1.2 - slow) * 24, 25); cut((.6 - quick) * 30, 10); } // the weight dropped or jerked
+  if (!FREE.includes(name)) { cut('tempo', (1.2 - slow) * 24, 25); cut('tempo', (.6 - quick) * 30, 10); } // the weight dropped or jerked
   const W = s.reps.S.filter((q) => q.t >= r.t0 && q.t <= r.t1).map((q) => q.row);
   if (W.length > 4) { const L = W.map((q) => q.lean).sort((a, b) => a - b), sway = mid(L, .95) - mid(L, .05);
-    if (STEADY.includes(name)) cut((sway - (name === 'lat pulldown' ? 10 : 6)) * 1.3, 25); // body swing
-    if (name === 'squat') { cut(Math.min(...W.map((q) => Math.min(...q.kn))) - 92, 25); cut(mid(L, .95) - 50, 15); } // depth, chest up
-    if (name === 'push-up') cut((Math.min(...W.map((q) => Math.min(...q.el))) - 108) * .7, 20); }
-  return Math.round(Math.max(30, v)); };
+    if (STEADY.includes(name)) cut('steady', (sway - (name === 'lat pulldown' ? 10 : 6)) * 1.3, 25); // body swing
+    if (name === 'squat') { cut('range', Math.min(...W.map((q) => Math.min(...q.kn))) - 92, 25); cut('steady', mid(L, .95) - 50, 15); } // depth, chest up
+    if (name === 'push-up') cut('range', (Math.min(...W.map((q) => Math.min(...q.el))) - 108) * .7, 20); }
+  return { lost, v: Math.round(Math.max(30, 100 - lost.range - lost.tempo - lost.steady)) }; };
+root.Grade = (s, r, all, name) => parts(s, r, all, name).v;
+root.Grade.parts = parts;
+root.Grade.lowerFirst = (n) => LOWER_FIRST.includes(n);
+// the measured facts of one rep for the screen: JOINTS picks elbow, knee, hip or shoulder
+const SIDE = ['el', 'kn', 'hp', 'sh'], SEE = ['arms', 'legs', 'body', 'arms'];
+root.Grade.facts = (s, r, name, joint) => {
+  const W = s.reps.S.filter((q) => q.t >= r.t0 && q.t <= r.t1).map((q) => q.row); if (W.length < 4) return null;
+  const span = (a) => { const b = a.slice().sort((x, y) => x - y); return mid(b, .97) - mid(b, .03); }, k = SIDE[joint], first = r.up, second = r.t1 - r.tTop, lf = LOWER_FIRST.includes(name);
+  const L = span(W.map((q) => q[k][0])), R = span(W.map((q) => q[k][1])), two = W.filter((q) => q.both[SEE[joint]] > .5).length > W.length * .7;
+  return { range: Math.round(span(W.map((q) => q.x[joint]))), lift: lf ? second : first, lower: lf ? first : second, sway: Math.round(span(W.map((q) => q.lean))), even: two && Math.max(L, R) > 15 ? Math.round(100 * Math.min(L, R) / Math.max(L, R)) : null }; };
 })(typeof self !== 'undefined' ? self : globalThis);
