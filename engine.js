@@ -84,6 +84,9 @@ class Smooth { // one-euro filter: steady when still, quick when moving
 
 // ---------------------------------------------------------------- body measurements for one frame
 const NAMES = ['elbow', 'knee', 'hip', 'shoulder', 'torsoUp', 'upperArmUp', 'forearmUp', 'thighUp', 'shankUp', 'wristH', 'elbowH', 'wristGap', 'elbowGap', 'ankleGap', 'kneeGap', 'wristChest', 'chestUp', 'chestCam', 'shY', 'hipY', 'wrY', 'anY', 'elbowDiff', 'shoulderDiff', 'kneeDiff', 'wristFwd', 'elbowFwd', 'wristSide', 'picTorsoUp', 'picTorsoSide', 'picWristH', 'picElbowH', 'picThighUp', 'picThighSide', 'picKneeH', 'picWristOut'];
+// the arm that is working right now, for sets where the arms take turns
+const LEAD = ['elbowMin', 'wristTop', 'armTop'], KEYS = [...NAMES, ...LEAD], lead = (a, o, f) => o[0] < .5 * o[1] ? a[1] : o[1] < .5 * o[0] ? a[0] : f(a[0], a[1]);
+const INPIC = .3; // how clearly a joint must be seen in the picture to count as moving
 function measure(p, aspect) {
   const w = p.wl, v = p.lm, S = mid(w[11], w[12]), H = mid(w[23], w[24]), T = sub(S, H), tl = len(T), up = unit(T), sx = unit(sub(w[11], w[12])), n = unit(cross(sx, up)); // n: out of the chest
   const side = (fn) => { const a = [0, 1].map(fn); return a; }, vis = (ids) => [0, 1].map((s) => ids.reduce((m, i) => Math.min(m, v[i[s]][3]), 1) + .05);
@@ -100,8 +103,8 @@ function measure(p, aspect) {
     avg(side((s) => len(sub(w[WR[s]], S))), va) / tl, -n[1], Math.abs(n[2]), iy(SH, vu), iy(HI, vt), iy(WR, va), iy(AN, vl), el[0] - el[1], sh[0] - sh[1], kn[0] - kn[1], Math.abs(rel(WR, va, n)), Math.abs(rel(EL, vu, n)), dot(sub(mid(w[15], w[16]), S), sx) / tl];
   // the same body as seen flat in the picture, which stays right when the depth guess is wrong
   const P = (i) => [v[i][0] * aspect, v[i][1]], m2 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], pS = m2(P(11), P(12)), pH = m2(P(23), P(24)), sz = m * tl || 1, py = (ids, o) => avg(side((s) => (pS[1] - P(ids[s])[1]) / sz), o), px = (ids, o) => avg(side((s) => Math.abs(P(ids[s])[0] - pS[0]) / sz), o);
-  x.push((pH[1] - pS[1]) / sz, Math.abs(pH[0] - pS[0]) / sz, py(WR, va), py(EL, vu), avg(side((s) => (P(HI[s])[1] - P(KN[s])[1]) / sz), vt), avg(side((s) => Math.abs(P(HI[s])[0] - P(KN[s])[0]) / sz), vt), py(KN, vt), px(WR, va));
-  return { x, P: [WR, EL, SH, HI, KN, AN].flatMap((g) => g.map((i) => v[i][3] > .5 ? [v[i][0] * aspect, v[i][1]] : null)), sz, vis: { arms: Math.max(...va), legs: Math.max(...vl), body: Math.max(...vt) }, both: { arms: Math.min(...va), legs: Math.min(...vl), body: Math.min(...vt) }, legs, el, kn, hp, sh, lean: Math.acos(clamp(-up[1], -1, 1)) * 180 / Math.PI };
+  x.push((pH[1] - pS[1]) / sz, Math.abs(pH[0] - pS[0]) / sz, py(WR, va), py(EL, vu), avg(side((s) => (P(HI[s])[1] - P(KN[s])[1]) / sz), vt), avg(side((s) => Math.abs(P(HI[s])[0] - P(KN[s])[0]) / sz), vt), py(KN, vt), px(WR, va), lead(el, va, Math.min), lead(side((s) => S[1] - w[WR[s]][1]), va, Math.max) / tl, lead(sh, vu, Math.max));
+  return { x, P: [WR, EL, SH, HI, KN, AN].flatMap((g) => g.map((i) => v[i][3] > INPIC && v[i][0] > 0 && v[i][0] < 1 && v[i][1] > 0 && v[i][1] < 1 ? [v[i][0] * aspect, v[i][1]] : null)), sz, vis: { elbows: Math.max(...vu), arms: Math.max(...va), legs: Math.max(...vl), body: Math.max(...vt) }, both: { arms: Math.min(...va), legs: Math.min(...vl), body: Math.min(...vt) }, legs, el, kn, hp, sh, lean: Math.acos(clamp(-up[1], -1, 1)) * 180 / Math.PI };
 }
 const ABS = new Set(['shY', 'hipY', 'wrY', 'anY']), DEG = new Set(['elbow', 'knee', 'hip', 'shoulder', 'elbowDiff', 'shoulderDiff', 'kneeDiff']);
 // Joints outside the picture are only guessed by the body tracker. What rests on a guess is left out (null), never judged.
@@ -116,7 +119,7 @@ function describe(rows) {
   for (const [a, b] of [['elbow', 'shoulder'], ['elbow', 'wristH'], ['knee', 'hip'], ['shY', 'wrY'], ['shY', 'hipY'], ['elbow', 'shY'], ['hip', 'shY'], ['torsoUp', 'hip'], ['elbow', 'hip'], ['knee', 'shY'], ['shoulder', 'wristH'], ['elbow', 'knee']]) out.push(off.has(a) || off.has(b) ? null : cor(ix(a), ix(b)));
   out.push(rows.reduce((a, r) => a + r.legs, 0) / n); return out;
 }
-const moving = (rows) => { const r = (k) => { const c = rows.map((x) => x.x[k]).sort((a, b) => a - b); return c[Math.floor(c.length * .95)] - c[Math.floor(c.length * .05)]; }; return Math.max(r(0), r(1), r(2), r(3)); };
+const moving = (rows) => { const r = (k) => { const c = rows.map((x) => x.x[k]).sort((a, b) => a - b); return c[Math.floor(c.length * .95)] - c[Math.floor(c.length * .05)]; }; return Math.max(r(0), r(1), r(2), r(3), r(36), r(29) * 110); } // the last one: the whole body leaning to a side;
 
 // ---------------------------------------------------------------- name the exercise
 class Classifier {
@@ -136,15 +139,15 @@ const MOVES = {
   'lat pulldown': { sig: [['elbow', -80], ['wrY', -.5], ['wristH', -1]] }, 'pull up': { sig: [['shY', .42], ['shY', .42], ['shoulder', -100]] }, squat: { sig: [['knee', -85], ['shY', -.42], ['hip', -75]] },
   deadlift: { sig: [['hip', 75], ['shY', .45]] }, 'romanian deadlift': { sig: [['hip', -65], ['shY', -.4]] },
   'push-up': { sig: [['shY', -.24], ['shY', -.24], ['elbow', -75]] }, 'bench press': { sig: [['elbow', -75], ['wristChest', -.55], ['wrY', -.35]] }, 'shoulder press': { sig: [['elbow', 85], ['wrY', .45], ['wristH', 1]] },
-  'bicep curl': { sig: [['elbow', -100], ['wristH', 1]] }, 'lateral raise': { sig: [['shoulder', 65], ['wristH', 1]] }, 'front raise': { sig: [['shoulder', 70], ['wristH', 1.1]] },
+  'bicep curl': { sig: [['elbowMin', -90], ['wristTop', .9]] }, 'lateral raise': { sig: [['shoulder', 65], ['wristH', 1]] }, 'front raise': { sig: [['armTop', 70], ['wristTop', 1.1]] },
   'tricep pushdown': { sig: [['elbow', 70], ['wristH', -.6]] }, 'tricep dips': { sig: [['shY', -.24], ['elbow', -65]] }, 'leg extension': { sig: [['knee', 65]] }, 'leg raises': { sig: [['hip', -70], ['thighUp', 1]] },
-  'hip thrust': { sig: [['hip', 50], ['hipY', .25]] }, 't bar row': { sig: [['elbow', -70], ['wristH', .7]] }, 'chest fly machine': { sig: [['wristGap', -1.5]] }, 'russian twist': { sig: [['wristSide', 1.1]] },
+  'hip thrust': { sig: [['hip', 50], ['hipY', .25]] }, 't bar row': { sig: [['elbow', -70], ['wristH', .7]] }, 'bent over row': { sig: [['elbow', -62], ['wristH', .6]] }, 'overhead tricep extension': { sig: [['elbow', 58], ['wristH', .45]] }, 'side bend': { sig: [['picTorsoSide', .4], ['torsoUp', -.25]] }, 'chest fly machine': { sig: [['wristGap', -1.5]] }, 'russian twist': { sig: [['wristSide', 1.1]] },
   'sit-up': { sig: [['torsoUp', .85], ['hip', -60]] }, 'jumping jack': { sig: [['shoulder', 110], ['wristH', 1.6]] }, plank: { hold: true } };
-const TRY = { lk: .45, alone: 10, e0: .12, e1: .5, eo: 1.5, n3: .5, look: 1, max: 9, sure: .62, lead: .25, neg: .3, min: 2, env: .8, ls: .8, lm: .45, lt: 2 };
+const TRY = { lk: .45, alone: 10, e0: .12, e1: .5, eo: 1.5, n3: .5, look: 1, max: 9, sure: .62, lead: .25, neg: .3, min: 2, env: .8, ls: .8, long: 10, tiny: .55, lm: .45, lt: 2 };
 // the part of the body that has to be in the picture before the app may name or count an exercise
-const NEED = { squat: 'body', deadlift: 'body', 'romanian deadlift': 'body', 'leg extension': 'legs', 'leg raises': 'body', 'hip thrust': 'body', 'sit-up': 'body', plank: 'body', 'russian twist': 'arms' }, need = (n) => NEED[n] || 'arms';
+const NEED = { 'overhead tricep extension': 'elbows',  'side bend': 'body',  squat: 'body', deadlift: 'body', 'romanian deadlift': 'body', 'leg extension': 'legs', 'leg raises': 'body', 'hip thrust': 'body', 'sit-up': 'body', plank: 'body', 'russian twist': 'arms' }, need = (n) => NEED[n] || 'arms';
 // size of a small but real rep (1 = a full textbook rep), measured on real sets: smaller swings are fidgeting
-const SMALL = { 'bicep curl': .4, 'bench press': .35, 'front raise': .4, 'hip thrust': .45, 'jumping jack': .45, 'lat pulldown': .65, 'lateral raise': .6, 'leg extension': .4, 'leg raises': .65, 'pull up': .5, 'push-up': .45, 'romanian deadlift': .65, deadlift: .65, 'russian twist': .28, 'shoulder press': .5, 'sit-up': .4, squat: .6, 't bar row': .3, 'tricep pushdown': .5, 'tricep dips': .55, 'chest fly machine': .65 };
+const SMALL = { 'bent over row': .4, 'overhead tricep extension': .4, 'side bend': .4,  'bicep curl': .4, 'bench press': .35, 'front raise': .4, 'hip thrust': .45, 'jumping jack': .45, 'lat pulldown': .65, 'lateral raise': .6, 'leg extension': .4, 'leg raises': .65, 'pull up': .5, 'push-up': .45, 'romanian deadlift': .65, deadlift: .65, 'russian twist': .28, 'shoulder press': .5, 'sit-up': .4, squat: .6, 't bar row': .3, 'tricep pushdown': .5, 'tricep dips': .55, 'chest fly machine': .65 };
 // two neighbouring reps of about the same size and pace: that is a set, not a gesture
 const regular = (R, n, times = 1, small = 1, same = .6) => { let k = 0; for (let i = 1; i < R.length; i++) { const a = R[i - 1], b = R[i], gap = b.tTop - a.tTop, lo = Math.min(a.amp, b.amp), hi = Math.max(a.amp, b.amp); k = lo >= (SMALL[n] || .4) * small && lo / hi >= same && gap > .6 && gap < 7 ? k + 1 : 0; if (k >= times) return true; } return false; };
 // how many matching reps in a row are going on right now
@@ -159,7 +162,7 @@ const LEAST = .22; // smallest swing that can be a rep
 
 const together = (R) => R.filter((r, i) => (i && r.tTop - R[i - 1].tTop <= TRY.alone) || (R[i + 1] && R[i + 1].tTop - r.tTop <= TRY.alone));
 class Reps {
-  constructor(mv, gate) { this.mv = mv; this.gate = gate; this.least = Math.max(LEAST, TRY.lk * (SMALL[Object.keys(MOVES).find((k) => MOVES[k] === mv)] || 0)); this.ks = (mv.sig || []).map(([n, w]) => [NAMES.indexOf(n), w]); this.S = []; this.kept = []; this.reps = []; this.f = 0; }
+  constructor(mv, gate) { this.mv = mv; this.gate = gate; this.least = Math.max(LEAST, TRY.lk * (SMALL[Object.keys(MOVES).find((k) => MOVES[k] === mv)] || 0)); this.ks = (mv.sig || []).map(([n, w]) => [KEYS.indexOf(n), w]); this.S = []; this.kept = []; this.reps = []; this.f = 0; }
   // listen most to the signal that moves smoothly: a joint that jitters is badly seen
   blend(S) { const n = S.length, st = n > 160 ? 2 : 1, W = this.ks.map((_, k) => { let d = 0, m = 0; const v = []; for (let i = st; i < n - st; i += st) { d += Math.abs(S[i].c[k] - (S[i - st].c[k] + S[i + st].c[k]) / 2); m++; v.push(S[i].c[k]); } if (m < 8) return 1; v.sort((a, b) => a - b); const r = d / m / (v[Math.floor(m * .9)] - v[Math.floor(m * .1)] + .12); return 1 / (r + .02) ** Q; }), sum = W.reduce((a, b) => a + b, 0); for (const q of S) { let x = 0; for (let k = 0; k < W.length; k++) x += q.c[k] * W[k]; q.s = x / sum; } }
   static turns(S, h) { // highs and lows that stand out by at least h
@@ -190,12 +193,14 @@ const TRAVEL = .3; // and torso lengths of real movement in the picture
 const STILL = 22; // degrees of movement below which nobody is lifting
 class Session {
   constructor(model, opt = {}) { this.clf = new Classifier(model); this.opt = opt; this.tr = new Tracker(); this.reset(); }
-  reset() { const id = this.tr.id; this.sw = new Smooth(); this.sl = new Smooth(); this.rows = []; this.hist = []; this.looks = []; this.name = null; this.ask = null; this.sure = 0; this.cand = null; this.reps = null; this.lastEval = -9; this.start = null; this.against = 0; this.lastMove = null; this.locked = false; this.coach = new Coach(); this.holdT = 0; this.maybe = null; }
+  reset() { const id = this.tr.id; this.sw = new Smooth(); this.sl = new Smooth(); this.rows = []; this.hist = []; this.looks = []; this.name = null; this.ask = null; this.sure = 0; this.cand = null; this.reps = null; this.lastEval = -9; this.start = null; this.against = 0; this.lastMove = null; this.locked = false; this.coach = new Coach(); this.holdT = 0; this.maybe = null; this.top = null; this.conf = 0; this.seenN = 0; this.pre = false; this.open = true; }
   choose(x, y, a) { const ok = this.tr.choose(x, y, a); if (ok) this.reset(); return ok; }
-  setName(n) { this.locked = true; this.lock(n); } // the member told us
+  setName(n, pre) { this.locked = true; this.pre = !!pre; this.open = !pre; this.lock(n); } // the member told us, in the middle of a set or (pre) before it began
 lock(n) { this.name = n; this.ask = null; this.against = 0; const mv = MOVES[n]; this.reps = new Reps(mv, (t) => this.fits(t)); if (!mv.hold) { const g = this.reps.gate; this.reps = Reps.scan(mv, this.rows.filter((r) => r.vis[need(n)] > .3), g); } this.reps.reps.forEach((r) => r.seen = true); }
   // a rep only counts while the movement looks like the named exercise, so walking up to the bar is not a rep
-  fits(t, n = this.name) { if (this.locked) return true; let m = null; for (const q of this.hist) if (q.t0 <= t && q.t >= t) { const v = q.still ? 0 : q.p[n] || 0; if (m == null || v > m) m = v; } return m == null || m >= .15; }
+  fits(t, n = this.name) { if (this.locked) return !this.pre || this.busy(t); let m = null; for (const q of this.hist) if (q.t0 <= t && q.t >= t) { const v = q.still ? 0 : q.p[n] || 0; if (m == null || v > m) m = v; } return m == null || m >= .15; }
+  // chosen before the set: count real exercise only, not sitting down or picking up the phone
+  busy(t) { let m = null; for (const q of this.hist) if (q.t0 <= t && q.t >= t) { const v = q.still ? 0 : 1 - q.p.negative; if (m == null || v > m) m = v; } return m == null || m >= .2; }
   push(f) {
     if (f.img && this.clf.m.img) { this.looks.push(this.clf.look(f.img)); if (this.looks.length > 10) this.looks.shift(); }
     const p = this.tr.update(f), out = { state: this.tr.state, others: this.tr.others || 0, name: this.name, ask: null, rep: null, cue: null, pose: null, m: null };
@@ -206,7 +211,9 @@ lock(n) { this.name = n; this.ask = null; this.against = 0; const mv = MOVES[n];
     }
     if (f.t - this.lastEval >= .25 && this.rows.length > 12) { this.lastEval = f.t; this.think(f.t); }
     out.maybe = this.name ? null : this.maybe; out.name = this.name; out.ask = this.ask; out.count = this.reps ? this.reps.reps.length : 0; out.hold = this.holdT; out.p = this.hist.length ? this.hist[this.hist.length - 1].p : null;
-    if (this.name && out.pose) out.cue = this.coach.see(this, out, f.t);
+    if (!this.open && this.reps && !MOVES[this.name].hold) { const R = this.reps.reps; this.open = regular(R, this.name, 1) || regular(R, this.name, 2, .8, .45); if (!this.open) { out.count = 0; out.rep = null; } } // two matching reps start the count
+    out.top = this.top; out.quiet = this.quiet; out.conf = this.conf;
+    if (this.name && this.open && out.pose) out.cue = this.coach.see(this, out, f.t);
     return out;
   }
   think(t) {
@@ -214,6 +221,7 @@ lock(n) { this.name = n; this.ask = null; this.against = 0; const mv = MOVES[n];
     const far = travel(w1), still = moving(w1) < STILL || far < TRAVEL, C = this.clf.m.classes; const d2 = describe(w2); let P = this.clf.run(d2); if (w1[w1.length - 1].t - w1[0].t > 2.7) this.clf.run(describe(w1)).forEach((v, i) => P[i] = (P[i] + v) / 2);
     P = this.clf.mix(P, this.looks, this.opt.look ?? TRY.look);
     const p = {}; C.forEach((c, i) => p[c] = P[i]); this.hist.push({ t, t0: w2[0].t, p, still }); if (this.hist.length > 200) this.hist.shift();
+    this.quiet = still; if (still && !this.name) this.top = null;
     if (still) { // only a plank is an exercise without movement
       if ((p.plank || 0) > .6) { this.sure = this.cand === 'plank' ? this.sure + 1 : 1; this.cand = 'plank'; if (this.sure >= 6 && !this.name) this.lock('plank'); if (this.name === 'plank') this.holdT += .25; } else if (this.cand === 'plank') this.sure = 0;
       return; }
@@ -224,12 +232,13 @@ lock(n) { this.name = n; this.ask = null; this.against = 0; const mv = MOVES[n];
     const raw = avg.negative, near = this.rows.filter((r) => r.t > t - 16); let runs = 0, sum = 0;
     for (const c of C) { if (c === 'negative' || c === 'plank' || avg[c] < .04) continue; const R = Reps.scan(MOVES[c], near.filter((q) => q.vis[need(c)] > .3)).reps, k = seenPart(w1, need(c)) < .6 ? 0 : row3(R, c, t); runs = Math.max(runs, k); avg[c] *= [TRY.e0, TRY.e1, .8, 1][Math.min(3, k)] * Math.exp(-TRY.eo * Math.max(0, this.clf.odd(d2, c) - .6)); }
     avg.negative *= runs > 2 ? TRY.n3 : 1; for (const c of C) sum += avg[c]; for (const c of C) avg[c] /= sum || 1;
+    { const L = C.filter((c) => c !== 'negative' && c !== 'plank').sort((a, b) => avg[b] - avg[a]).slice(0, 4); this.top = raw > .6 && runs < 1 ? null : L.map((c) => [c, avg[c]]); if (this.name && this.name !== 'plank') { const v = avg[this.name] / ((1 - avg.negative) || 1); this.conf = this.conf ? this.conf * .85 + v * .15 : v; } }
     const ord = C.slice().sort((a, b) => avg[b] - avg[a]), a = ord[0], b = ord[1], ok = a !== 'negative' && a !== 'plank' && avg[a] > TRY.sure && avg[a] - avg[b] > TRY.lead && avg.negative < TRY.neg && rec.length >= 3 && seenPart(w1, need(a)) >= .6;
  const far2 = this.clf.odd(d2, a), odd = far2 > TRY.env || raw > .12; // looks unusual: ask for one more rep before believing it
     this.maybe = !this.name && a !== 'negative' && a !== 'plank' && avg[a] > .5 ? { name: a, hidden: seenPart(w1, need(a)) < .6 ? need(a) : null, reps: 0 } : null;
     if (!this.name) {
       if (ok && this.cand === a) this.sure++; else this.sure = ok ? 1 : 0; this.cand = a;
-      if (this.sure >= 3 && far2 < TRY.max) { const r = Reps.scan(MOVES[a], this.rows.filter((q) => q.vis[need(a)] > .3), (t) => this.fits(t, a)); if (r.reps.filter((q) => q.closed).length >= TRY.min - 1 && r.reps.length >= TRY.min && (regular(r.reps, a, odd ? 2 : 1) || regular(r.reps, a, TRY.lt, TRY.ls, TRY.lm))) { this.lock(a); this.maybe = null; return; } if (this.maybe) this.maybe.reps = 1; }
+      if (this.sure >= 3 && far2 < TRY.max) { const r = Reps.scan(MOVES[a], this.rows.filter((q) => q.vis[need(a)] > .3), (t) => this.fits(t, a)); if (r.reps.filter((q) => q.closed).length >= TRY.min - 1 && r.reps.length >= TRY.min && (regular(r.reps, a, odd ? 2 : 1) || regular(r.reps, a, TRY.lt, TRY.ls, TRY.lm) || (this.sure >= TRY.long && avg[a] > .85 && !odd && regular(r.reps, a, 3, TRY.tiny, .5)))) { this.lock(a); this.maybe = null; return; } if (this.maybe) this.maybe.reps = 1; }
       const ex = ord.filter((c) => c !== 'negative' && c !== 'plank'); this.ask = t - this.start > 7 && avg.negative < .4 && avg[ex[0]] > .3 ? ex.slice(0, 2) : null;
     } else if (!this.locked) { // change our mind only on strong, lasting evidence
       if (ok && a !== this.name && avg[a] > .75 && avg[this.name] < .15) this.against++; else this.against = Math.max(0, this.against - 1);
@@ -247,10 +256,12 @@ class Coach {
       const get = (fn) => rows.map(fn), rng = (a) => Math.max(...a) - Math.min(...a), leanR = rng(get((q) => q.lean)), down = r.t1 - r.tTop;
       const add = (id, bad, say, show) => { this.bad[id] = bad ? (this.bad[id] || 0) + 1 : 0; if (bad) cues.push({ id, say, show, n: this.bad[id] }); };
       if (best && R.length > 2) add('range', r.amp < best * .72, RANGE[s.name] || 'Go through the full movement', 'Shorter than your earlier reps');
-      if (['lat pulldown', 'tricep pushdown', 'bicep curl', 'lateral raise', 'front raise', 'leg extension', 'chest fly machine', 't bar row'].includes(s.name)) add('fast', down < .55 && r.up > 0, 'Slow the return', `Return took ${down.toFixed(1)} seconds`);
+      if (['lat pulldown', 'tricep pushdown', 'bicep curl', 'lateral raise', 'front raise', 'leg extension', 'chest fly machine', 't bar row', 'bent over row', 'overhead tricep extension'].includes(s.name)) add('fast', down < .55 && r.up > 0, 'Slow the return', `Return took ${down.toFixed(1)} seconds`);
       if (s.name === 'bicep curl') { add('swing', leanR > 14, 'Stand still, no swinging', `Back moved ${Math.round(leanR)}°`); add('elbow', rng(get((q) => Math.min(...q.sh))) > 38, 'Keep your elbows by your sides', 'Elbows drifted forward'); }
       if (s.name === 'lateral raise' || s.name === 'front raise') add('swing', leanR > 14, 'Stand still, no swinging', `Back moved ${Math.round(leanR)}°`);
       if (s.name === 'tricep pushdown') add('elbow', rng(get((q) => Math.min(...q.sh))) > 30, 'Pin your elbows to your sides', 'Elbows moved');
+      if (s.name === 'bent over row' || s.name === 't bar row') add('swing', leanR > 22, 'Keep your back still', `Back moved ${Math.round(leanR)}°`);
+      if (s.name === 'overhead tricep extension') add('elbow', rng(get((q) => Math.max(...q.sh))) > 40, 'Keep your upper arms still', 'Elbows moved forward');
       if (s.name === 'lat pulldown') add('swing', leanR > 20, 'Sit tall, stop leaning back', `Back moved ${Math.round(leanR)}°`);
       if (s.name === 'squat') { const d = Math.min(...get((q) => Math.min(...q.kn))); add('depth', d > 105, 'Go a little lower', `Knee reached ${Math.round(d)}°`); add('lean', Math.max(...get((q) => q.lean)) > 58, 'Chest up', 'Leaning far forward'); }
       if (s.name === 'push-up') { const d = Math.min(...get((q) => Math.min(...q.el))), h = get((q) => Math.max(...q.hp)).sort((a, b) => a - b)[rows.length >> 1]; add('depth', d > 110, 'Lower your chest', `Elbow reached ${Math.round(d)}°`); add('hips', h < 148, 'Straight line, lift your hips', 'Hips out of line'); }
@@ -259,9 +270,9 @@ class Coach {
     const c = cues.filter((q) => (q.n >= 2 || q.id === 'range') && t - (this.said[q.id] || -99) > 14).sort((a, b) => b.n - a.n)[0]; if (!c) return null;
     this.last = t; this.said[c.id] = t; return c; }
 }
-const RANGE = { 'lat pulldown': 'Pull a little lower', 'pull up': 'Pull a little higher', squat: 'Go a little lower', 'push-up': 'Lower your chest', 'bench press': 'Bring the bar lower', 'bicep curl': 'Curl all the way up', 'shoulder press': 'Press all the way up', 'tricep pushdown': 'Straighten your arms', 'leg extension': 'Straighten your legs' };
+const RANGE = { 'bent over row': 'Pull to your waist', 'overhead tricep extension': 'Straighten your arms', 'side bend': 'Bend a little further',  'lat pulldown': 'Pull a little lower', 'pull up': 'Pull a little higher', squat: 'Go a little lower', 'push-up': 'Lower your chest', 'bench press': 'Bring the bar lower', 'bicep curl': 'Curl all the way up', 'shoulder press': 'Press all the way up', 'tricep pushdown': 'Straighten your arms', 'leg extension': 'Straighten your legs' };
 // what the machine or bar around the member looks like: a second opinion that tells twins such as pulldown and shoulder press apart
-Classifier.prototype.look = function (e) { const g = this.m.img; let n = 0; for (const v of e) n += v * v; n = Math.sqrt(n) || 1; const o = g.b.slice(); for (let i = 0; i < e.length; i++) { const v = e[i] / n, W = g.W[i]; if (v) for (let j = 0; j < o.length; j++) o[j] += v * W[j]; } const mx = Math.max(...o), x = o.map((v) => Math.exp(v - mx)), s = x.reduce((a, b) => a + b, 0); return x.map((v) => Math.log(v / s + 1e-3)); };
+Classifier.prototype.look = function (e) { const g = this.m.img; let n = 0; for (const v of e) n += v * v; n = Math.sqrt(n) || 1; const o = g.b.slice(); for (let i = 0; i < e.length; i++) { const v = e[i] / n, W = g.W[i]; if (v) for (let j = 0; j < o.length; j++) o[j] += v * W[j]; } const mx = Math.max(...o), x = o.map((v) => Math.exp(v - mx)), s = x.reduce((a, b) => a + b, 0); const L = x.map((v) => Math.log(v / s + 1e-3)); if (!g.classes) return L; const top = Math.max(...L) - .7; return this.m.classes.map((c) => { const k = g.classes.indexOf(c); return k < 0 ? top : L[k]; }); };
 Classifier.prototype.mix = function (P, looks, w) { if (!looks.length) return P; const C = this.m.classes, n = C.indexOf('negative'), o = P.map((v, c) => c === n ? -99 : Math.log(v + 1e-3) + w * looks.reduce((a, l) => a + l[c], 0) / looks.length), mx = Math.max(...o), x = o.map((v) => Math.exp(v - mx)), s = x.reduce((a, b) => a + b, 0) - x[n]; return x.map((v, c) => c === n ? P[n] : v / s * (1 - P[n])); };
 // the square of picture around the member that the second opinion looks at, as x0, y0, x1, y1 in 0..1
 const around = (p, a) => { let q = p.filter((v) => v[3] > .3); if (q.length < 6) q = p; const X = q.map((v) => v[0] * a), Y = q.map((v) => v[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), s = Math.max(x1 - x0, y1 - y0) * .75, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - (y1 - y0) * .08; return [Math.max(0, cx - s) / a, Math.max(0, cy - s), Math.min(a, cx + s) / a, Math.min(1, cy + s)]; };
