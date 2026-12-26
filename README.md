@@ -7,5 +7,5 @@ The camera picture is processed on the phone and is not uploaded.
 
 What comes from others:
 - `vendor/`: Google MediaPipe Tasks Vision, Apache 2.0, in `vendor/LICENSE.txt`
-- `body.js`: muscle map shapes from react-body-highlighter, MIT, notice in the file
-- `fonts/`: Sofia Sans and Sofia Sans Extra Condensed, SIL Open Font License, in `fonts/OFL.txt`
+- `figs/`: pictures rendered for this app in Blender. The body starts from the MakeHuman base mesh, which is CC0
+- `fonts/`: Archivo, SIL Open Font License, in `fonts/OFL.txt`
