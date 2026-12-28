@@ -344,6 +344,16 @@ curl all the way up|पूरा ऊपर तक मोड़ें|પૂર�
 straighten your legs|पैर सीधे करें|પગ સીધા કરો
 `;
 self.WORDS += `
+getting ready to read your video. this is only slow the first time|आपका वीडियो देखने की तैयारी हो रही है। इसमें समय सिर्फ़ पहली बार लगता है|તમારો વીડિયો જોવાની તૈયારી થઈ રહી છે. વાર ફક્ત પહેલી વખત લાગે છે
+which exercise was it?|यह कौन सी एक्सरसाइज़ थी?|આ કઈ કસરત હતી?
+i counted your reps but i am not sure enough of the name|मैंने आपके रेप गिन लिए, पर नाम को लेकर पक्का नहीं हूं|મેં તમારા રેપ ગણી લીધા, પણ નામ વિશે ખાતરી નથી
+tap the right one and your set is saved|सही वाली पर टैप करें, आपका सेट सेव हो जाएगा|સાચી કસરત પર ટૅપ કરો, તમારો સેટ સેવ થઈ જશે
+count it as this|इसी नाम से गिनें|આ નામથી ગણો
+choose the exercise|एक्सरसाइज़ चुनें|કસરત પસંદ કરો
+no full reps found|पूरे रेप नहीं मिले|પૂરા રેપ મળ્યા નહીં
+i looked for {} and could not see two full reps|मैंने $1 देखा, पर दो पूरे रेप नहीं दिखे|મેં $1 જોયું, પણ બે પૂરા રેપ દેખાયા નહીં
+pick another exercise, or film it again with your body in the picture|दूसरी एक्सरसाइज़ चुनें, या पूरा शरीर दिखाते हुए फिर से वीडियो बनाएं|બીજી કસરત પસંદ કરો, અથવા આખું શરીર દેખાય તે રીતે ફરી વીડિયો લો
+wrong exercise? it was|ग़लत एक्सरसाइज़? यह थी|ખોટી કસરત? આ હતી
 no exercise found|कोई एक्सरसाइज़ नहीं मिली|કોઈ કસરત મળી નહીં
 it needs two or three full, matching reps with your body in the picture. everyday movement is ignored on purpose. nothing was saved.|दो-तीन पूरे और एक जैसे रेप चाहिए, और शरीर कैमरे में दिखना चाहिए। रोज़मर्रा की हलचल जानबूझकर नहीं गिनी जाती। कुछ सेव नहीं हुआ।|બે-ત્રણ પૂરા અને એકસરખા રેપ જોઈએ, અને શરીર કૅમેરામાં દેખાવું જોઈએ. રોજિંદી હલચલ જાણીજોઈને ગણાતી નથી. કંઈ સેવ થયું નથી.
 try again|फिर कोशिश करें|ફરી પ્રયાસ કરો

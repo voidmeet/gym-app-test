@@ -8,8 +8,9 @@ const FULL = { 'bent over row': .78, 'overhead tricep extension': .78, 'side ben
 const mid = (a, q) => a[Math.min(a.length - 1, Math.floor(a.length * q))];
 const parts = (s, r, all, name) => {
   const lost = { range: 0, tempo: 0, steady: 0 }, cut = (k, x, most) => { lost[k] += Math.max(0, Math.min(most, x)); }, amps = all.map((q) => q.amp).sort((a, b) => a - b), full = mid(amps, .7) || r.amp;
-  if (all.length > 2) cut('range', (.95 - r.amp / full) * 110, 40); // shorter than your own usual rep
-  if (FULL[name]) cut('range', (.85 - r.amp / FULL[name]) * 80, 30);
+  const flat = s.reps.bad; // one arm seen only flat in the picture: its size is less certain, so only a clearly short rep loses marks
+  if (all.length > 2) cut('range', ((flat ? .7 : .95) - r.amp / full) * 110, 40); // shorter than your own usual rep
+  if (FULL[name] && !flat) cut('range', (.85 - r.amp / FULL[name]) * 80, 30);
   const up = r.up, back = r.t1 - r.tTop, slow = LOWER_FIRST.includes(name) ? up : back, quick = slow === back ? up : back;
   if (!FREE.includes(name)) { cut('tempo', (1.2 - slow) * 24, 25); cut('tempo', (.6 - quick) * 30, 10); } // the weight dropped or jerked
   const W = s.reps.S.filter((q) => q.t >= r.t0 && q.t <= r.t1).map((q) => q.row);
@@ -27,5 +28,5 @@ root.Grade.facts = (s, r, name, joint) => {
   const W = s.reps.S.filter((q) => q.t >= r.t0 && q.t <= r.t1).map((q) => q.row); if (W.length < 4) return null;
   const span = (a) => { const b = a.slice().sort((x, y) => x - y); return mid(b, .97) - mid(b, .03); }, k = SIDE[joint], first = r.up, second = r.t1 - r.tTop, lf = LOWER_FIRST.includes(name);
   const L = span(W.map((q) => q[k][0])), R = span(W.map((q) => q[k][1])), two = W.filter((q) => q.both[SEE[joint]] > .5).length > W.length * .7;
-  return { range: Math.round(span(W.map((q) => q.x[joint]))), lift: lf ? second : first, lower: lf ? first : second, sway: Math.round(span(W.map((q) => q.lean))), even: two && Math.max(L, R) > 15 ? Math.round(100 * Math.min(L, R) / Math.max(L, R)) : null }; };
+  const one = s.reps.arm; return { range: Math.round(span(W.map((q) => one != null && joint === 0 ? q.arm[one][s.reps.bad ? 'flat' : 'elbow'] : one != null && joint === 3 ? q.arm[one].shoulder : q.x[joint]))), lift: lf ? second : first, lower: lf ? first : second, sway: Math.round(span(W.map((q) => q.lean))), even: one == null && two && Math.max(L, R) > 15 ? Math.round(100 * Math.min(L, R) / Math.max(L, R)) : null }; };
 })(typeof self !== 'undefined' ? self : globalThis);

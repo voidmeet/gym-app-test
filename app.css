@@ -273,3 +273,6 @@ nav{background:#111311f2;border-top:1px solid var(--line);align-items:center;pad
 .ctl{min-width:0}:is(html:lang(hi),html:lang(gu)) .ctl button{min-width:0;padding-inline:9px;font-size:14.5px;flex:1 1 auto}
 .low,#panel{grid-template-columns:minmax(0,1fr)}.chips i,.chips i.mid,.chips i.bad{flex-shrink:1;min-width:0}
 @media(max-width:380px){.lt{padding-inline:7px}.lt small{font-size:10px}#sure{gap:6px;font-size:12px}#sure .track{min-width:12px}#sure{grid-template-columns:auto minmax(12px,1fr) auto}}
+
+.which{display:grid;gap:10px}.which button{display:flex;align-items:center;justify-content:flex-start;gap:14px;text-align:left;padding:10px 14px;min-height:84px}.which button>span{display:grid;gap:2px}.which b{font-size:18px}.which small{font-size:14px;opacity:.75;font-weight:500}.which svg,.which img{width:64px;height:64px;object-fit:cover;flex:none}
+.notit{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.notit button{padding:8px 14px;min-height:44px}
