@@ -956,4 +956,336 @@ now #t|अभी $1 टन|હમણાં $1 ટન
 {} from # to #|$1: $2 से $3|$1: $2 થી $3
 {} from #° to #°|$1: $2° से $3°|$1: $2° થી $3°
 {} from # kg to # kg|$1: $2 किलो से $3 किलो|$1: $2 કિલો થી $3 કિલો
+any side works, keep your whole body in view|कोई भी कोण चलेगा, पूरा शरीर दिखे|કોઈ પણ બાજુ ચાલશે, આખું શરીર દેખાય
+front squat|फ्रंट स्क्वाट|ફ્રન્ટ સ્ક્વોટ
+bar on the front of your shoulders, elbows high.|बार कंधों के आगे, कोहनियां ऊंची।|બાર ખભાની આગળ, કોણી ઊંચી.
+drive up, elbows high|कोहनियां ऊंची रखकर उठें|કોણી ઊંચી રાખી ઊઠો
+sit straight down|सीधे नीचे बैठें|સીધા નીચે બેસો
+goblet squat|गॉब्लेट स्क्वाट|ગોબ્લેટ સ્ક્વોટ
+hold one weight close to your chest.|एक वज़न छाती के पास पकड़ें।|એક વજન છાતી પાસે પકડો.
+stand up tall|सीधे खड़े हों|સીધા ઊભા થાઓ
+sit down between your knees|घुटनों के बीच नीचे बैठें|ઘૂંટણ વચ્ચે નીચે બેસો
+sumo squat|सूमो स्क्वाट|સુમો સ્ક્વોટ
+feet very wide, toes turned out.|पैर बहुत चौड़े, पंजे बाहर की ओर।|પગ ખૂબ પહોળા, પંજા બહાર તરફ.
+push the floor away|ज़मीन को धकेलें|જમીનને ધકેલો
+lower straight down|सीधे नीचे जाएं|સીધા નીચે જાઓ
+jump squat|जंप स्क्वाट|જમ્પ સ્ક્વોટ
+feet shoulder width, arms back.|पैर कंधों जितने चौड़े, हाथ पीछे।|પગ ખભા જેટલા પહોળા, હાથ પાછળ.
+jump as high as you can|जितना हो सके ऊंचा कूदें|બને એટલું ઊંચું કૂદો
+land and sit down|उतरें और नीचे बैठें|ઊતરો અને નીચે બેસો
+overhead squat|ओवरहेड स्क्वाट|ઓવરહેડ સ્ક્વોટ
+bar over your head, arms wide and straight.|बार सिर के ऊपर, हाथ चौड़े और सीधे।|બાર માથા ઉપર, હાથ પહોળા અને સીધા.
+stand up, bar stays overhead|उठें, बार ऊपर ही रहे|ઊઠો, બાર ઉપર જ રહે
+sit down under the bar|बार के नीचे बैठें|બારની નીચે બેસો
+pistol squat|पिस्टल स्क्वाट|પિસ્ટલ સ્ક્વોટ
+stand on one leg, the other out in front.|एक पैर पर खड़े हों, दूसरा आगे।|એક પગ પર ઊભા રહો, બીજો આગળ.
+push through your heel|एड़ी से ज़ोर लगाएं|એડીથી જોર લગાવો
+lower on one leg|एक पैर पर नीचे जाएं|એક પગ પર નીચે જાઓ
+wall sit|वॉल सिट|વોલ સિટ
+back flat on the wall, thighs level.|पीठ दीवार से लगी, जांघें सीध में।|પીઠ દીવાલને અડેલી, જાંઘ સીધી.
+hold, thighs level|जांघें सीध में रोकें|જાંઘ સીધી રાખી રોકો
+lunge|लंज|લંજ
+stand tall, feet under your hips.|सीधे खड़े हों, पैर कूल्हों के नीचे।|સીધા ઊભા રહો, પગ થાપા નીચે.
+push back up to standing|धकेलकर वापस खड़े हों|ધકેલીને પાછા ઊભા થાઓ
+step and drop your back knee|कदम लें, पिछला घुटना नीचे|પગલું ભરો, પાછળનો ઘૂંટણ નીચે
+side lunge|साइड लंज|સાઇડ લંજ
+stand tall, hands at your chest.|सीधे खड़े हों, हाथ छाती पर।|સીધા ઊભા રહો, હાથ છાતી પાસે.
+push back to the middle|वापस बीच में आएं|પાછા વચ્ચે આવો
+step wide and sit to that side|चौड़ा कदम लें, उसी ओर बैठें|પહોળું પગલું ભરો, તે બાજુ બેસો
+curtsy lunge|कर्ट्सी लंज|કર્ટસી લંજ
+push back to standing|वापस खड़े हों|પાછા ઊભા થાઓ
+step behind and across|पीछे से तिरछा कदम लें|પાછળથી ત્રાંસું પગલું ભરો
+split squat|स्प्लिट स्क्वाट|સ્પ્લિટ સ્ક્વોટ
+one foot behind you on a bench.|एक पैर पीछे बेंच पर।|એક પગ પાછળ બેન્ચ પર.
+push through your front heel|अगली एड़ी से ज़ोर लगाएं|આગળની એડીથી જોર લગાવો
+drop your back knee|पिछला घुटना नीचे लाएं|પાછળનો ઘૂંટણ નીચે લાવો
+step-up|स्टेप-अप|સ્ટેપ-અપ
+one whole foot on the box.|एक पूरा पैर बॉक्स पर।|એક આખો પગ બોક્સ પર.
+stand up on the box|बॉक्स पर खड़े हों|બોક્સ પર ઊભા થાઓ
+step down slowly|धीरे नीचे उतरें|ધીમે નીચે ઊતરો
+box jump|बॉक्स जंप|બોક્સ જમ્પ
+stand one step away from the box.|बॉक्स से एक कदम दूर खड़े हों।|બોક્સથી એક પગલું દૂર ઊભા રહો.
+jump and land softly on top|कूदें, ऊपर हल्के से उतरें|કૂદો, ઉપર હળવેથી ઊતરો
+step back down|वापस नीचे उतरें|પાછા નીચે ઊતરો
+leg press|लेग प्रेस|લેગ પ્રેસ
+back and hips flat on the pad.|पीठ और कूल्हे पैड पर सीधे।|પીઠ અને થાપા પેડ પર સીધા.
+push the plate away|प्लेट को दूर धकेलें|પ્લેટને દૂર ધકેલો
+bring your knees in slowly|घुटने धीरे-धीरे अंदर लाएं|ઘૂંટણ ધીમે ધીમે અંદર લાવો
+lying leg curl|लाइंग लेग कर्ल|લાઇંગ લેગ કર્લ
+lie face down, pad above your heels.|पेट के बल लेटें, पैड एड़ी के ऊपर।|ઊંધા સૂઓ, પેડ એડીની ઉપર.
+pull your heels to your hips|एड़ियां कूल्हों की ओर खींचें|એડી થાપા તરફ ખેંચો
+standing leg curl|स्टैंडिंग लेग कर्ल|સ્ટેન્ડિંગ લેગ કર્લ
+hold something steady, stand tall.|किसी स्थिर चीज़ को पकड़कर सीधे खड़े हों।|સ્થિર વસ્તુ પકડી સીધા ઊભા રહો.
+pull your heel to your hip|एड़ी कूल्हे की ओर खींचें|એડી થાપા તરફ ખેંચો
+calf raise|काफ़ रेज़|કાફ રેઝ
+rise onto your toes|पंजों पर उठें|પંજા પર ઊંચા થાઓ
+lower your heels slowly|एड़ियां धीरे नीचे लाएं|એડી ધીમે નીચે લાવો
+seated calf raise|सीटेड काफ़ रेज़|સીટેડ કાફ રેઝ
+sit with the weight on your knees.|वज़न घुटनों पर रखकर बैठें।|વજન ઘૂંટણ પર રાખી બેસો.
+lift your heels|एड़ियां उठाएं|એડી ઊંચી કરો
+good morning|गुड मॉर्निंग|ગુડ મોર્નિંગ
+bar on your upper back, soft knees.|बार ऊपरी पीठ पर, घुटने हल्के मुड़े।|બાર ઉપલી પીઠ પર, ઘૂંટણ સહેજ વાળેલા.
+single leg deadlift|सिंगल लेग डेडलिफ्ट|સિંગલ લેગ ડેડલિફ્ટ
+stand on one leg, soft knee.|एक पैर पर खड़े हों, घुटना हल्का मुड़ा।|એક પગ પર ઊભા રહો, ઘૂંટણ સહેજ વાળેલો.
+tip forward, back leg up|आगे झुकें, पिछला पैर ऊपर|આગળ નમો, પાછળનો પગ ઊંચો
+sumo deadlift|सूमो डेडलिफ्ट|સુમો ડેડલિફ્ટ
+feet very wide, hands inside your knees.|पैर बहुत चौड़े, हाथ घुटनों के अंदर।|પગ ખૂબ પહોળા, હાથ ઘૂંટણની અંદર.
+bar down close to your legs|बार पैरों के पास से नीचे|બાર પગની નજીકથી નીચે
+kettlebell swing|केटलबेल स्विंग|કેટલબેલ સ્વિંગ
+feet wide, both hands on the kettlebell.|पैर चौड़े, दोनों हाथ केटलबेल पर।|પગ પહોળા, બંને હાથ કેટલબેલ પર.
+snap your hips forward|कूल्हे तेज़ी से आगे लाएं|થાપા ઝડપથી આગળ લાવો
+let it swing between your legs|उसे पैरों के बीच जाने दें|તેને પગ વચ્ચે જવા દો
+glute bridge|ग्लूट ब्रिज|ગ્લુટ બ્રિજ
+lie on your back, knees bent, feet flat.|पीठ के बल लेटें, घुटने मुड़े, पैर ज़मीन पर।|ચત્તા સૂઓ, ઘૂંટણ વાળેલા, પગ જમીન પર.
+lift your hips high|कूल्हे ऊंचे उठाएं|થાપા ઊંચા કરો
+lower your hips slowly|कूल्हे धीरे नीचे लाएं|થાપા ધીમે નીચે લાવો
+single leg glute bridge|सिंगल लेग ग्लूट ब्रिज|સિંગલ લેગ ગ્લુટ બ્રિજ
+lie on your back, one leg straight.|पीठ के बल लेटें, एक पैर सीधा।|ચત્તા સૂઓ, એક પગ સીધો.
+donkey kick|डॉन्की किक|ડોન્કી કિક
+on your hands and knees, back flat.|हाथ और घुटनों पर, पीठ सीधी।|હાથ અને ઘૂંટણ પર, પીઠ સીધી.
+push one heel to the ceiling|एक एड़ी छत की ओर धकेलें|એક એડી છત તરફ ધકેલો
+bring your knee back down|घुटना वापस नीचे लाएं|ઘૂંટણ પાછો નીચે લાવો
+fire hydrant|फ़ायर हाइड्रेंट|ફાયર હાઇડ્રન્ટ
+lift your knee out to the side|घुटना बगल में उठाएं|ઘૂંટણ બાજુમાં ઊંચો કરો
+standing kickback|स्टैंडिंग किकबैक|સ્ટેન્ડિંગ કિકબેક
+hold something steady, lean in a little.|किसी स्थिर चीज़ को पकड़ें, थोड़ा झुकें।|સ્થિર વસ્તુ પકડો, થોડા નમો.
+push your leg straight back|पैर सीधा पीछे धकेलें|પગ સીધો પાછળ ધકેલો
+bring it back slowly|धीरे वापस लाएं|ધીમે પાછો લાવો
+standing side leg raise|स्टैंडिंग साइड लेग रेज़|સ્ટેન્ડિંગ સાઇડ લેગ રેઝ
+stand tall, hands on your hips.|सीधे खड़े हों, हाथ कमर पर।|સીધા ઊભા રહો, હાથ કમર પર.
+lift one leg out to the side|एक पैर बगल में उठाएं|એક પગ બાજુમાં ઊંચો કરો
+lower it slowly|इसे धीरे नीचे लाएं|તેને ધીમે નીચે લાવો
+lying side leg raise|लाइंग साइड लेग रेज़|લાઇંગ સાઇડ લેગ રેઝ
+lie on your side, legs straight.|करवट पर लेटें, पैर सीधे।|પડખે સૂઓ, પગ સીધા.
+lift your top leg|ऊपर वाला पैर उठाएं|ઉપરનો પગ ઊંચો કરો
+clamshell|क्लैमशेल|ક્લેમશેલ
+lie on your side, knees bent, feet together.|करवट पर लेटें, घुटने मुड़े, पैर साथ।|પડખે સૂઓ, ઘૂંટણ વાળેલા, પગ સાથે.
+open your top knee|ऊपर वाला घुटना खोलें|ઉપરનો ઘૂંટણ ખોલો
+close it slowly|धीरे बंद करें|ધીમે બંધ કરો
+hip abduction machine|हिप एबडक्शन मशीन|હિપ એબ્ડક્શન મશીન
+sit tall, knees against the pads.|सीधे बैठें, घुटने पैड से लगे।|સીધા બેસો, ઘૂંટણ પેડને અડેલા.
+push your knees apart|घुटने बाहर धकेलें|ઘૂંટણ બહાર ધકેલો
+let them close slowly|धीरे पास आने दें|ધીમે પાસે આવવા દો
+chin up|चिन-अप|ચિન-અપ
+hang with your palms facing you.|हथेलियां अपनी ओर रखकर लटकें।|હથેળી તમારી તરફ રાખી લટકો.
+inverted row|इनवर्टेड रो|ઇન્વર્ટેડ રો
+hang under the bar, body in one line.|बार के नीचे लटकें, शरीर एक सीध में।|બારની નીચે લટકો, શરીર એક લીટીમાં.
+pull your chest to the bar|छाती बार तक खींचें|છાતી બાર સુધી ખેંચો
+seated cable row|सीटेड केबल रो|સીટેડ કેબલ રો
+sit tall, knees a little bent.|सीधे बैठें, घुटने थोड़े मुड़े।|સીધા બેસો, ઘૂંટણ થોડા વાળેલા.
+one-arm row|वन-आर्म रो|વન-આર્મ રો
+one hand and knee on the bench, back flat.|एक हाथ और घुटना बेंच पर, पीठ सीधी।|એક હાથ અને ઘૂંટણ બેન્ચ પર, પીઠ સીધી.
+pull the weight to your hip|वज़न कूल्हे की ओर खींचें|વજન થાપા તરફ ખેંચો
+let your arm go long|हाथ लंबा होने दें|હાથ લાંબો થવા દો
+straight-arm pulldown|स्ट्रेट-आर्म पुलडाउन|સ્ટ્રેટ-આર્મ પુલડાઉન
+stand back from the cable, arms long.|केबल से पीछे खड़े हों, हाथ लंबे।|કેબલથી પાછળ ઊભા રહો, હાથ લાંબા.
+sweep the bar to your thighs|बार को जांघों तक लाएं|બારને જાંઘ સુધી લાવો
+let it rise slowly|धीरे ऊपर जाने दें|ધીમે ઉપર જવા દો
+face pull|फ़ेस पुल|ફેસ પુલ
+rope at face height, arms long.|रस्सी चेहरे की ऊंचाई पर, हाथ लंबे।|દોરડું ચહેરાની ઊંચાઈએ, હાથ લાંબા.
+pull to your face, elbows wide|चेहरे तक खींचें, कोहनियां चौड़ी|ચહેરા સુધી ખેંચો, કોણી પહોળી
+upright row|अपराइट रो|અપરાઇટ રો
+stand tall, weight at your thighs.|सीधे खड़े हों, वज़न जांघों पर।|સીધા ઊભા રહો, વજન જાંઘ પાસે.
+pull up, elbows lead|ऊपर खींचें, कोहनियां आगे|ઉપર ખેંચો, કોણી આગળ
+shrug|श्रग|શ્રગ
+stand tall, arms long.|सीधे खड़े हों, हाथ लंबे।|સીધા ઊભા રહો, હાથ લાંબા.
+lift your shoulders to your ears|कंधे कानों तक उठाएं|ખભા કાન સુધી ઊંચા કરો
+back extension|बैक एक्सटेंशन|બેક એક્સટેન્શન
+hips on the pad, arms crossed.|कूल्हे पैड पर, हाथ बांधे।|થાપા પેડ પર, હાથ વાળેલા.
+lift until your body is one line|शरीर एक सीध में आने तक उठें|શરીર એક લીટીમાં આવે ત્યાં સુધી ઊઠો
+lower your chest slowly|छाती धीरे नीचे लाएं|છાતી ધીમે નીચે લાવો
+superman|सुपरमैन|સુપરમેન
+lie face down, arms out in front.|पेट के बल लेटें, हाथ आगे।|ઊંધા સૂઓ, હાથ આગળ.
+lift your arms and legs|हाथ और पैर उठाएं|હાથ અને પગ ઊંચા કરો
+dumbbell pullover|डंबल पुलओवर|ડમ્બેલ પુલઓવર
+lie on the bench, weight over your chest.|बेंच पर लेटें, वज़न छाती के ऊपर।|બેન્ચ પર સૂઓ, વજન છાતી ઉપર.
+bring the weight over your chest|वज़न छाती के ऊपर लाएं|વજન છાતી ઉપર લાવો
+lower it behind your head|सिर के पीछे नीचे लाएं|માથા પાછળ નીચે લાવો
+reverse fly|रिवर्स फ्लाई|રિવર્સ ફ્લાય
+open your arms wide|हाथ चौड़े खोलें|હાથ પહોળા ખોલો
+incline bench press|इनक्लाइन बेंच प्रेस|ઇન્ક્લાઇન બેન્ચ પ્રેસ
+bench tilted up, feet flat.|बेंच ऊपर को झुकी, पैर ज़मीन पर।|બેન્ચ ઉપર તરફ નમેલી, પગ જમીન પર.
+press straight up|सीधे ऊपर धकेलें|સીધું ઉપર ધકેલો
+lower to your upper chest|ऊपरी छाती तक लाएं|ઉપલી છાતી સુધી લાવો
+decline bench press|डिक्लाइन बेंच प्रेस|ડિક્લાઇન બેન્ચ પ્રેસ
+feet hooked, head lower than your hips.|पैर अटके हुए, सिर कूल्हों से नीचे।|પગ ભરાવેલા, માથું થાપાથી નીચે.
+lower to your lower chest|निचली छाती तक लाएं|નીચલી છાતી સુધી લાવો
+dumbbell fly|डंबल फ्लाई|ડમ્બેલ ફ્લાય
+lie on the bench, weights over your chest.|बेंच पर लेटें, वज़न छाती के ऊपर।|બેન્ચ પર સૂઓ, વજન છાતી ઉપર.
+cable crossover|केबल क्रॉसओवर|કેબલ ક્રોસઓવર
+stand between the cables, arms open.|केबल के बीच खड़े हों, हाथ खुले।|કેબલ વચ્ચે ઊભા રહો, હાથ ખુલ્લા.
+chest press machine|चेस्ट प्रेस मशीन|ચેસ્ટ પ્રેસ મશીન
+back flat, handles at chest height.|पीठ सीधी, हैंडल छाती की ऊंचाई पर।|પીઠ સીધી, હેન્ડલ છાતીની ઊંચાઈએ.
+push the handles away|हैंडल दूर धकेलें|હેન્ડલ દૂર ધકેલો
+let them come back slowly|धीरे वापस आने दें|ધીમે પાછા આવવા દો
+pike push-up|पाइक पुश-अप|પાઇક પુશ-અપ
+hips high, body like a tent.|कूल्हे ऊंचे, शरीर तंबू जैसा।|થાપા ઊંચા, શરીર તંબુ જેવું.
+lower your head to the floor|सिर ज़मीन की ओर लाएं|માથું જમીન તરફ લાવો
+knee push-up|नी पुश-अप|ની પુશ-અપ
+knees on the floor, hands under your shoulders.|घुटने ज़मीन पर, हाथ कंधों के नीचे।|ઘૂંટણ જમીન પર, હાથ ખભા નીચે.
+incline push-up|इनक्लाइन पुश-अप|ઇન્ક્લાઇન પુશ-અપ
+hands on a bench, body in one line.|हाथ बेंच पर, शरीर एक सीध में।|હાથ બેન્ચ પર, શરીર એક લીટીમાં.
+push the bench away|बेंच को दूर धकेलें|બેન્ચને દૂર ધકેલો
+lower your chest to the bench|छाती बेंच तक लाएं|છાતી બેન્ચ સુધી લાવો
+arnold press|अर्नोल्ड प्रेस|આર્નોલ્ડ પ્રેસ
+weights in front of your chin, palms to you.|वज़न ठोड़ी के आगे, हथेलियां अपनी ओर।|વજન દાઢી આગળ, હથેળી તમારી તરફ.
+turn your hands and press up|हाथ घुमाकर ऊपर धकेलें|હાથ ફેરવી ઉપર ધકેલો
+turn back and lower|वापस घुमाकर नीचे लाएं|પાછા ફેરવી નીચે લાવો
+arm circles|आर्म सर्कल|આર્મ સર્કલ
+stand tall, arms out to the sides.|सीधे खड़े हों, हाथ बगल में फैले।|સીધા ઊભા રહો, હાથ બાજુમાં ફેલાવેલા.
+draw circles with your hands|हाथों से गोले बनाएं|હાથથી ગોળ ફેરવો
+preacher curl|प्रीचर कर्ल|પ્રીચર કર્લ
+upper arms flat on the pad.|ऊपरी बांहें पैड पर सीधी।|ઉપલા હાથ પેડ પર સીધા.
+concentration curl|कंसंट्रेशन कर्ल|કોન્સન્ટ્રેશન કર્લ
+sit, elbow against your inner thigh.|बैठें, कोहनी जांघ के अंदर टिकी।|બેસો, કોણી જાંઘની અંદર ટેકવેલી.
+tricep kickback|ट्राइसेप किकबैक|ટ્રાઇસેપ કિકબેક
+hinge forward, elbows high at your sides.|आगे झुकें, कोहनियां बगल में ऊंची।|આગળ નમો, કોણી બાજુમાં ઊંચી.
+straighten your arms back|हाथ पीछे सीधे करें|હાથ પાછળ સીધા કરો
+bend slowly|धीरे मोड़ें|ધીમે વાળો
+skull crusher|स्कल क्रशर|સ્કલ ક્રશર
+lie on the bench, arms straight up.|बेंच पर लेटें, हाथ सीधे ऊपर।|બેન્ચ પર સૂઓ, હાથ સીધા ઉપર.
+bend, bar towards your forehead|मोड़ें, बार माथे की ओर|વાળો, બાર કપાળ તરફ
+bench dip|बेंच डिप|બેન્ચ ડિપ
+hands on the bench behind you, legs out.|हाथ पीछे बेंच पर, पैर आगे।|હાથ પાછળ બેન્ચ પર, પગ આગળ.
+close push-up|क्लोज़ पुश-अप|ક્લોઝ પુશ-અપ
+hands together under your chest.|हाथ छाती के नीचे साथ में।|હાથ છાતી નીચે સાથે.
+crunch|क्रंच|ક્રંચ
+lie on your back, knees bent.|पीठ के बल लेटें, घुटने मुड़े।|ચત્તા સૂઓ, ઘૂંટણ વાળેલા.
+lift your shoulders off the floor|कंधे ज़मीन से उठाएं|ખભા જમીનથી ઊંચા કરો
+bicycle crunch|बाइसिकल क्रंच|બાઇસિકલ ક્રંચ
+lie on your back, hands by your head.|पीठ के बल लेटें, हाथ सिर के पास।|ચત્તા સૂઓ, હાથ માથા પાસે.
+elbow to the other knee|कोहनी दूसरे घुटने की ओर|કોણી બીજા ઘૂંટણ તરફ
+switch sides|दूसरी ओर करें|બીજી બાજુ કરો
+reverse crunch|रिवर्स क्रंच|રિવર્સ ક્રંચ
+lie on your back, knees over your hips.|पीठ के बल लेटें, घुटने कूल्हों के ऊपर।|ચત્તા સૂઓ, ઘૂંટણ થાપા ઉપર.
+curl your hips off the floor|कूल्हे ज़मीन से उठाएं|થાપા જમીનથી ઊંચા કરો
+flutter kicks|फ्लटर किक|ફ્લટર કિક
+lie on your back, legs just off the floor.|पीठ के बल लेटें, पैर ज़मीन से थोड़े ऊपर।|ચત્તા સૂઓ, પગ જમીનથી થોડા ઊંચા.
+kick up and down, small and quick|छोटी, तेज़ किक ऊपर-नीचे करें|નાની, ઝડપી કિક ઉપર-નીચે કરો
+v-up|वी-अप|વી-અપ
+lie flat, arms behind your head.|सीधे लेटें, हाथ सिर के पीछे।|સીધા સૂઓ, હાથ માથા પાછળ.
+lift your legs and chest together|पैर और छाती साथ उठाएं|પગ અને છાતી સાથે ઊંચા કરો
+lower both slowly|दोनों धीरे नीचे लाएं|બંને ધીમે નીચે લાવો
+toe touches|टो टच|ટો ટચ
+lie on your back, legs straight up.|पीठ के बल लेटें, पैर सीधे ऊपर।|ચત્તા સૂઓ, પગ સીધા ઉપર.
+reach for your toes|पंजों की ओर हाथ बढ़ाएं|પંજા તરફ હાથ લંબાવો
+side plank|साइड प्लैंक|સાઇડ પ્લેન્ક
+on one forearm, body in one line.|एक बांह के सहारे, शरीर एक सीध में।|એક હાથના ટેકે, શરીર એક લીટીમાં.
+hold, hips high|कूल्हे ऊंचे रखकर रोकें|થાપા ઊંચા રાખી રોકો
+mountain climber|माउंटेन क्लाइंबर|માઉન્ટેન ક્લાઇમ્બર
+top of a push-up, hands under your shoulders.|पुश-अप की ऊपरी स्थिति, हाथ कंधों के नीचे।|પુશ-અપની ઉપલી સ્થિતિ, હાથ ખભા નીચે.
+drive one knee to your chest|एक घुटना छाती की ओर लाएं|એક ઘૂંટણ છાતી તરફ લાવો
+switch legs fast|जल्दी पैर बदलें|ઝડપથી પગ બદલો
+dead bug|डेड बग|ડેડ બગ
+lie on your back, arms and knees up.|पीठ के बल लेटें, हाथ और घुटने ऊपर।|ચત્તા સૂઓ, હાથ અને ઘૂંટણ ઉપર.
+reach one arm and the other leg away|एक हाथ और दूसरा पैर दूर ले जाएं|એક હાથ અને બીજો પગ દૂર લઈ જાઓ
+come back to the middle|वापस बीच में आएं|પાછા વચ્ચે આવો
+bird dog|बर्ड डॉग|બર્ડ ડોગ
+reach one arm and the other leg out|एक हाथ और दूसरा पैर सीधा फैलाएं|એક હાથ અને બીજો પગ સીધો ફેલાવો
+bring them back in|वापस अंदर लाएं|પાછા અંદર લાવો
+hanging leg raise|हैंगिंग लेग रेज़|હેંગિંગ લેગ રેઝ
+hang from the bar, legs together.|बार से लटकें, पैर साथ।|બારથી લટકો, પગ સાથે.
+lift your legs level|पैर सीध में उठाएं|પગ સીધી લીટીમાં ઊંચા કરો
+lower without swinging|बिना झूले नीचे लाएं|ઝૂલ્યા વગર નીચે લાવો
+hanging knee raise|हैंगिंग नी रेज़|હેંગિંગ ની રેઝ
+lift your knees to your chest|घुटने छाती तक उठाएं|ઘૂંટણ છાતી સુધી ઊંચા કરો
+ab wheel rollout|एब व्हील रोलआउट|એબ વ્હીલ રોલઆઉટ
+on your knees, wheel under your shoulders.|घुटनों पर, व्हील कंधों के नीचे।|ઘૂંટણ પર, વ્હીલ ખભા નીચે.
+pull back with your stomach|पेट के बल से वापस खींचें|પેટના જોરે પાછા ખેંચો
+roll out slowly|धीरे-धीरे आगे जाएं|ધીમે ધીમે આગળ જાઓ
+cable crunch|केबल क्रंच|કેબલ ક્રંચ
+kneel, rope beside your head.|घुटनों पर, रस्सी सिर के पास।|ઘૂંટણ પર, દોરડું માથા પાસે.
+curl your elbows to your knees|कोहनियां घुटनों की ओर लाएं|કોણી ઘૂંટણ તરફ લાવો
+rise slowly|धीरे ऊपर आएं|ધીમે ઉપર આવો
+wood chop|वुड चॉप|વુડ ચોપ
+stand wide, both hands high on one side.|पैर चौड़े, दोनों हाथ एक ओर ऊंचे।|પગ પહોળા, બંને હાથ એક બાજુ ઊંચા.
+pull down across your body|शरीर के आगे से तिरछा नीचे खींचें|શરીર આગળથી ત્રાંસું નીચે ખેંચો
+go back up slowly|धीरे ऊपर लौटें|ધીમે ઉપર પાછા જાઓ
+heel taps|हील टैप|હીલ ટેપ
+lie on your back, shoulders a little up.|पीठ के बल लेटें, कंधे थोड़े ऊपर।|ચત્તા સૂઓ, ખભા થોડા ઊંચા.
+reach for one heel|एक एड़ी की ओर हाथ बढ़ाएं|એક એડી તરફ હાથ લંબાવો
+reach for the other heel|दूसरी एड़ी की ओर हाथ बढ़ाएं|બીજી એડી તરફ હાથ લંબાવો
+plank shoulder taps|प्लैंक शोल्डर टैप|પ્લેન્ક શોલ્ડર ટેપ
+top of a push-up, feet wide.|पुश-अप की ऊपरी स्थिति, पैर चौड़े।|પુશ-અપની ઉપલી સ્થિતિ, પગ પહોળા.
+touch the other shoulder|दूसरा कंधा छुएं|બીજો ખભો અડો
+hand back to the floor|हाथ वापस ज़मीन पर|હાથ પાછો જમીન પર
+plank jack|प्लैंक जैक|પ્લેન્ક જેક
+top of a push-up, feet together.|पुश-अप की ऊपरी स्थिति, पैर साथ।|પુશ-અપની ઉપલી સ્થિતિ, પગ સાથે.
+jump your feet wide|पैर चौड़े कूदें|પગ પહોળા કૂદો
+jump your feet together|पैर साथ कूदें|પગ સાથે કૂદો
+knee tuck|नी टक|ની ટક
+sit back on your hands, legs out.|हाथों के सहारे पीछे झुकें, पैर आगे।|હાથના ટેકે પાછળ નમો, પગ આગળ.
+pull your knees to your chest|घुटने छाती की ओर खींचें|ઘૂંટણ છાતી તરફ ખેંચો
+stretch your legs out|पैर सीधे फैलाएं|પગ સીધા ફેલાવો
+standing knee crunch|स्टैंडिंग नी क्रंच|સ્ટેન્ડિંગ ની ક્રંચ
+stand tall, hands by your head.|सीधे खड़े हों, हाथ सिर के पास।|સીધા ઊભા રહો, હાથ માથા પાસે.
+knee up to the other elbow|घुटना दूसरी कोहनी तक|ઘૂંટણ બીજી કોણી સુધી
+foot back to the floor|पैर वापस ज़मीन पर|પગ પાછો જમીન પર
+burpee|बर्पी|બર્પી
+stand tall with space in front of you.|सीधे खड़े हों, आगे जगह रखें।|સીધા ઊભા રહો, આગળ જગ્યા રાખો.
+jump up, hands over your head|ऊपर कूदें, हाथ सिर के ऊपर|ઉપર કૂદો, હાથ માથા ઉપર
+hands down, feet back|हाथ नीचे, पैर पीछे|હાથ નીચે, પગ પાછળ
+high knees|हाई नीज़|હાઇ નીઝ
+stand tall, elbows bent.|सीधे खड़े हों, कोहनियां मुड़ी।|સીધા ઊભા રહો, કોણી વાળેલી.
+knees up to your hips|घुटने कमर तक|ઘૂંટણ કમર સુધી
+butt kicks|बट किक्स|બટ કિક્સ
+heels up to your hips|एड़ियां कूल्हों तक|એડી થાપા સુધી
+jump rope|रस्सी कूद|દોરડા કૂદ
+elbows close, turn from your wrists.|कोहनियां पास, कलाई से घुमाएं।|કોણી નજીક, કાંડાથી ફેરવો.
+small jumps on your toes|पंजों पर छोटी कूद|પંજા પર નાના કૂદકા
+battle ropes|बैटल रोप्स|બેટલ રોપ્સ
+sit back a little, one rope in each hand.|थोड़ा नीचे बैठें, हर हाथ में एक रस्सी।|થોડા નીચે બેસો, દરેક હાથમાં એક દોરડું.
+whip the ropes up and down|रस्सियां ऊपर-नीचे झटकें|દોરડાં ઉપર-નીચે ઝાટકો
+thruster|थ्रस्टर|થ્રસ્ટર
+weight at your shoulders, feet shoulder width.|वज़न कंधों पर, पैर कंधों जितने चौड़े।|વજન ખભા પર, પગ ખભા જેટલા પહોળા.
+stand up and press overhead|उठें और सिर के ऊपर धकेलें|ઊઠો અને માથા ઉપર ધકેલો
+back to your shoulders, sit down|वापस कंधों पर, नीचे बैठें|પાછું ખભા પર, નીચે બેસો
+power clean|पावर क्लीन|પાવર ક્લીન
+pull and catch at your shoulders|खींचें और कंधों पर थामें|ખેંચો અને ખભા પર ઝીલો
+bar back to the floor|बार वापस ज़मीन पर|બાર પાછો જમીન પર
+snatch|स्नैच|સ્નેચ
+hands wide on the bar, back flat.|बार पर हाथ चौड़े, पीठ सीधी।|બાર પર હાથ પહોળા, પીઠ સીધી.
+pull and catch over your head|खींचें और सिर के ऊपर थामें|ખેંચો અને માથા ઉપર ઝીલો
+ball slam|बॉल स्लैम|બોલ સ્લેમ
+ball over your head, feet wide.|गेंद सिर के ऊपर, पैर चौड़े।|બોલ માથા ઉપર, પગ પહોળા.
+reach up tall|पूरा ऊपर उठें|પૂરા ઉપર ઊઠો
+throw it down hard|ज़ोर से नीचे फेंकें|જોરથી નીચે ફેંકો
+skater jump|स्केटर जंप|સ્કેટર જમ્પ
+stand on one leg, knee bent.|एक पैर पर खड़े हों, घुटना मुड़ा।|એક પગ પર ઊભા રહો, ઘૂંટણ વાળેલો.
+jump to the other side|दूसरी ओर कूदें|બીજી બાજુ કૂદો
+land on one leg, sit back|एक पैर पर उतरें, पीछे बैठें|એક પગ પર ઊતરો, પાછળ બેસો
+punches|पंच|પંચ
+hands up at your chin, one foot forward.|हाथ ठोड़ी पर, एक पैर आगे।|હાથ દાઢી પાસે, એક પગ આગળ.
+punch straight, turn your hips|सीधा पंच, कूल्हे घुमाएं|સીધો પંચ, થાપા ફેરવો
+hand back to your chin|हाथ वापस ठोड़ी पर|હાથ પાછો દાઢી પાસે
+running|दौड़|દોડ
+stand tall, look ahead.|सीधे खड़े हों, सामने देखें।|સીધા ઊભા રહો, સામે જુઓ.
+light, quick steps|हल्के, तेज़ कदम|હળવા, ઝડપી પગલાં
+rowing machine|रोइंग मशीन|રોઇંગ મશીન
+feet strapped in, arms long.|पैर पट्टे में, हाथ लंबे।|પગ પટ્ટામાં, હાથ લાંબા.
+push your legs, then pull|पैरों से धकेलें, फिर खींचें|પગથી ધકેલો, પછી ખેંચો
+arms first, then bend your knees|पहले हाथ, फिर घुटने मोड़ें|પહેલાં હાથ, પછી ઘૂંટણ વાળો
+exercise bike|एक्सरसाइज़ बाइक|એક્સરસાઇઝ બાઇક
+seat at hip height, back long.|सीट कमर की ऊंचाई पर, पीठ लंबी।|સીટ કમરની ઊંચાઈએ, પીઠ લાંબી.
+push down, one leg at a time|एक-एक पैर से नीचे धकेलें|એક પછી એક પગથી નીચે ધકેલો
+inchworm|इंचवर्म|ઇંચવર્મ
+stand tall, legs straight.|सीधे खड़े हों, पैर सीधे।|સીધા ઊભા રહો, પગ સીધા.
+walk your hands back and stand|हाथों से वापस चलें, खड़े हों|હાથથી પાછા ચાલો, ઊભા થાઓ
+walk your hands out|हाथों से आगे चलें|હાથથી આગળ ચાલો
+tuck jump|टक जंप|ટક જમ્પ
+feet under your hips, arms back.|पैर कूल्हों के नीचे, हाथ पीछे।|પગ થાપા નીચે, હાથ પાછળ.
+jump, knees to your chest|कूदें, घुटने छाती तक|કૂદો, ઘૂંટણ છાતી સુધી
+search exercises|एक्सरसाइज़ खोजें|કસરત શોધો
+no exercise with that name. try a shorter word.|इस नाम की कोई एक्सरसाइज़ नहीं। छोटा शब्द लिखें।|આ નામની કોઈ કસરત નથી. ટૂંકો શબ્દ લખો.
+only me|सिर्फ़ मैं|ફક્ત હું
+your picture and the count|आपकी तस्वीर और गिनती|તમારી તસવીર અને ગણતરી
+clear|साफ़|સાફ
+thin lines and one tip at a time|पतली रेखाएं और एक बार में एक सलाह|પાતળી રેખાઓ અને એક સમયે એક સલાહ
+all numbers|सारे आंकड़े|બધા આંકડા
+angles, graphs and scores on top|ऊपर कोण, ग्राफ़ और स्कोर|ઉપર ખૂણા, ગ્રાફ અને સ્કોર
+view|दृश्य|દેખાવ
+what to show while you train|ट्रेनिंग के दौरान क्या दिखे|કસરત દરમિયાન શું દેખાય
+left and right together count as one rep.|बायां और दायां मिलकर एक रेप।|ડાબું અને જમણું મળીને એક રેપ.
+the camera coach stopped. tap start camera to go on.|कैमरा कोच रुक गया। जारी रखने के लिए कैमरा शुरू करें दबाएं।|કૅમેરા કોચ અટકી ગયો. ચાલુ રાખવા કૅમેરા શરૂ કરો દબાવો.
+the camera was closed. tap start camera to go on.|कैमरा बंद हो गया था। जारी रखने के लिए कैमरा शुरू करें दबाएं।|કૅમેરા બંધ થઈ ગયો હતો. ચાલુ રાખવા કૅમેરા શરૂ કરો દબાવો.
 `;

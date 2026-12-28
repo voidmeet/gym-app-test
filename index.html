@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png?v=6">
 <link rel="manifest" href="app.webmanifest?v=6">
 <link rel="preload" href="fonts/ArchivoWide.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=6">
+<link rel="stylesheet" href="app.css?v=7">
 </head><body>
 <div id="bar"></div>
 <main id="app"></main>
@@ -21,7 +21,7 @@
     <div class="ltop">
       <div class="idc"><div id="lf"></div><div class="grow"><button id="name" disabled>Show me a rep</button><span id="mus"></span>
         <div id="sure" hidden><span>How sure</span><div class="track"><i id="sb"></i></div><b id="sp"></b></div><ul id="guess" hidden></ul></div></div>
-      <div class="ring" id="ring" hidden><canvas id="rg"></canvas><div><b class="big" id="n">0</b><span id="nl">reps</span></div></div></div>
+      <div class="ring" id="ring" hidden><canvas id="rg"></canvas><div><b class="big" id="n">0</b><span id="nl">reps</span><em id="last"></em></div></div></div>
     <p class="pill" id="st">Starting</p>
     <div id="cue" role="status" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><div><b></b><span></span></div></div>
     <div id="gauge" hidden aria-hidden="true"><span>Full</span><div><i></i><u></u></div><span>Start</span></div>
@@ -39,19 +39,20 @@
         <div class="lt x"><span>Energy</span><b class="big"><i id="m8">0</i><small>kcal</small></b></div></div>
       <div class="wave"><canvas id="g1"></canvas><span id="wl"></span></div>
       <div class="chips" id="chips" aria-hidden="true"></div></div>
-    <div class="ctl"><button class="quiet" id="voice" aria-pressed="true">Voice on</button><button class="quiet" id="turn">Flip</button><button class="quiet" id="more" aria-expanded="false">More</button><button id="end">End set</button></div></div>
+    <div id="views" hidden role="group" aria-label="What to show while you train"><button data-view="me"><b>Only me</b><span>Your picture and the count</span></button><button data-view="clear"><b>Clear</b><span>Thin lines and one tip at a time</span></button><button data-view="all"><b>All numbers</b><span>Angles, graphs and scores on top</span></button></div>
+    <div class="ctl"><button class="quiet ib" id="voice" aria-pressed="true" aria-label="Voice"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="quiet ib" id="turn" aria-label="Flip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0114-4.5L20 9M20 4v5h-5M20 13a8 8 0 01-14 4.5L4 15M4 20v-5h5"/></svg></button><button class="quiet ib" id="more" aria-expanded="false" aria-label="View"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button><button id="end">End set</button></div></div>
 </section>
-<section id="picker" hidden aria-label="Choose the exercise"><div class="row"><h2>Which exercise is it?</h2><button class="quiet slim" id="unpick">Close</button></div><div id="opts" class="lib"></div></section>
-<script src="words.js?v=6"></script>
-<script src="lang.js?v=6"></script>
-<script src="moves.js?v=6"></script>
-<script src="engine.js?v=6"></script>
-<script src="grade.js?v=6"></script>
-<script src="data.js?v=6"></script>
-<script src="stats.js?v=6"></script>
-<script src="ui.js?v=6"></script>
-<script src="member.js?v=6"></script>
-<script src="staff.js?v=6"></script>
-<script src="app.js?v=6"></script>
-<script type="module" src="live.js?v=6"></script>
+<section id="picker" hidden aria-label="Choose the exercise"><div class="row"><h2>Which exercise is it?</h2><button class="quiet slim" id="unpick">Close</button></div><input type="search" data-find="opts" placeholder="Search exercises" aria-label="Search exercises" autocomplete="off" enterkeyhint="search"><div id="opts" class="lib"></div><p class="soft" id="opts-none" hidden>No exercise with that name. Try a shorter word.</p></section>
+<script src="words.js?v=7"></script>
+<script src="lang.js?v=7"></script>
+<script src="moves.js?v=7"></script>
+<script src="engine.js?v=7"></script>
+<script src="grade.js?v=7"></script>
+<script src="data.js?v=7"></script>
+<script src="stats.js?v=7"></script>
+<script src="ui.js?v=7"></script>
+<script src="member.js?v=7"></script>
+<script src="staff.js?v=7"></script>
+<script src="app.js?v=7"></script>
+<script type="module" src="live.js?v=7"></script>
 </body></html>
