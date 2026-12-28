@@ -1,12 +1,14 @@
 @font-face{font-family:'Archivo';font-weight:400 800;font-display:swap;src:url(fonts/Archivo.woff2) format('woff2')}
+@font-face{font-family:'Anek';font-weight:100 800;font-display:swap;src:url(fonts/AnekHindi.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:'Anek';font-weight:100 800;font-display:swap;src:url(fonts/AnekGujarati.woff2) format('woff2');unicode-range:U+0A80-0AFF}
 @font-face{font-family:'Archivo Wide';font-weight:400 800;font-display:swap;src:url(fonts/ArchivoWide.woff2) format('woff2')}
 /* Weight-plate colours on navy. Members train in the dark theme, gym owners and admin work in the light one. */
 :root{--red:#CFA863;--green:#CFA863;--blue:#DCD8CC;--yellow:#F0764A;--violet:#8DB8A4;--chalk:#F1EEE6;
---page:#0C0D0C;--card:#161816;--up:#202320;--line:#303430;--ink:#F1EEE6;--soft:#A8A79E;--onred:#fff;--r:6px;--num:'Archivo Wide',Archivo,system-ui,sans-serif;color-scheme:dark}
+--page:#0C0D0C;--card:#161816;--up:#202320;--line:#303430;--ink:#F1EEE6;--soft:#A8A79E;--onred:#fff;--r:6px;--num:'Archivo Wide',Archivo,Anek,system-ui,sans-serif;color-scheme:dark}
 
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:#0C0D0C}
-body{font:400 16px/1.45 Archivo,system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100dvh;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+body{font:400 16px/1.45 Archivo,Anek,system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100dvh;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
 h1{font:600 22px/1.02 var(--num);font-size:clamp(34px,5vw,44px);letter-spacing:-.005em;text-wrap:balance}h1:focus{outline:none}h2{font-size:18px;line-height:1.2;font-weight:700}h3{font-size:15px;font-weight:700}
 p{text-wrap:pretty}ul,ol{list-style:none;padding:0}b{font-weight:700}
 .big{font-family:var(--num);font-weight:600;line-height:.88;letter-spacing:-.005em}.big small{font-size:.45em;font-weight:700;margin-left:.12em}
@@ -263,3 +265,11 @@ nav{background:#111311f2;border-top:1px solid var(--line);align-items:center;pad
 @media(min-width:900px){nav{align-items:stretch}}
 .card.pic>.bg{width:44%;opacity:.9}.card.pic>.row{position:relative}
 .card.pic>.bg{display:none}nav{background:#101110;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* languages: the first screen, the switch in the profile, and room for the marks above and below Hindi and Gujarati letters */
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--line)}.langs button,.langs button:hover{background:var(--card);color:var(--ink);border:0;border-radius:0;min-height:52px;padding:0 8px;font-weight:600;box-shadow:none}.langs button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--red);background:var(--up)}
+.pickl{align-content:center;gap:28px}.pickl h1{display:grid;gap:10px;font-size:26px;line-height:1.3}.pickl h1 span+span{color:var(--soft);font-weight:500;font-size:22px}.pickl .langs{grid-template-columns:1fr;gap:12px;background:none;box-shadow:none;overflow:visible}.pickl .langs button,.pickl .langs button:hover{min-height:68px;border:1px solid var(--line);border-radius:var(--r);font-size:22px;text-align:left;justify-content:flex-start;padding:0 22px}.pickl .langs button:hover,.pickl .langs button:focus-visible{border-color:var(--red)}
+:is(html:lang(hi),html:lang(gu)) :is(h1,.big,.gate p){line-height:1.25}:is(html:lang(hi),html:lang(gu)) b.big{line-height:1.05}:is(html:lang(hi),html:lang(gu)) :is(h2,h3,button,.t){line-height:1.35}
+.ctl{min-width:0}:is(html:lang(hi),html:lang(gu)) .ctl button{min-width:0;padding-inline:9px;font-size:14.5px;flex:1 1 auto}
+.low,#panel{grid-template-columns:minmax(0,1fr)}.chips i,.chips i.mid,.chips i.bad{flex-shrink:1;min-width:0}
+@media(max-width:380px){.lt{padding-inline:7px}.lt small{font-size:10px}#sure{gap:6px;font-size:12px}#sure .track{min-width:12px}#sure{grid-template-columns:auto minmax(12px,1fr) auto}}

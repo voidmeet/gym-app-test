@@ -42,7 +42,7 @@ const income = (g) => { const M = D.members(g.id), n = (k) => M.filter((m) => m.
 
 // ------------------------------------------------ for the platform
 const price = (g) => g.status === 'active' ? D.PLANS[g.plan].price : 0;
-function revenue(n = 6) { const now = new Date(); return Array.from({ length: n }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth() - (n - 1 - i), 28), e = D.iso(d); return [d.toLocaleDateString('en-IN', { month: 'short' }), sum(D.db.gyms.filter((g) => g.since <= e && (g.status === 'active' || (g.status === 'paused' && i < n - 1))), (g) => D.PLANS[g.plan].price)]; }); }
+function revenue(n = 6) { const now = new Date(); return Array.from({ length: n }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth() - (n - 1 - i), 28), e = D.iso(d); return [d.toLocaleDateString(root.Lang ? root.Lang.loc : 'en-IN', { month: 'short' }), sum(D.db.gyms.filter((g) => g.since <= e && (g.status === 'active' || (g.status === 'paused' && i < n - 1))), (g) => D.PLANS[g.plan].price)]; }); }
 const health = (g) => { const w = weekly(g), c = D.count(g); return c ? { use: Math.round(100 * w[w.length - 1] / c), trend: w[w.length - 1] - w[Math.max(0, w.length - 5)] } : { use: 0, trend: 0 }; };
 root.Stats = { total, last, week, weeks, byDay, monday, streak, muscles, heat, best, fixes, insights, next, oneRep, secs, kcal, gymSets, people, trained, weekly, visits, hours, gone, lastDay, risk, popular, income, price, revenue, health, sum };
 if (typeof module !== 'undefined') module.exports = root.Stats;
