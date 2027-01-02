@@ -1,5 +1,5 @@
 // Keeps the app on the phone so it opens without a connection. The screens are fetched fresh when there is one.
-const KEEP = 'gymapp-app-7', SHELL = ['./', 'index.html', 'app.css', 'app.js', 'data.js', 'engine.js', 'grade.js', 'lang.js', 'live.js', 'member.js', 'moves.js', 'staff.js', 'stats.js', 'ui.js', 'words.js', 'app.webmanifest', 'icon-192.png'];
+const KEEP = 'gymapp-app-8', SHELL = ['./', 'index.html', 'app.css', 'app.js', 'data.js', 'engine.js', 'grade.js', 'lang.js', 'live.js', 'member.js', 'moves.js', 'staff.js', 'stats.js', 'ui.js', 'words.js', 'app.webmanifest', 'icon-192.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(KEEP).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u))))); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('gymapp-app-') && k !== KEEP).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 const put = async (q, r) => { if (r.ok && r.status === 200) { const c = r.clone(); caches.open(KEEP).then((b) => b.put(q, c)).catch(() => {}); } return r; };
